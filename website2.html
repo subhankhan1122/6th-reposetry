@@ -1,0 +1,643 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Digital Intelligence</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Inter,sans-serif;
+background:#080914;
+color:#fff;
+overflow-x:hidden
+}
+:root{
+--purple:#8657ff;
+--cyan:#00e5ff;
+--muted:#a4a5bd;
+}
+.navbar{
+background:rgba(8,9,20,.88);
+backdrop-filter:blur(20px);
+border-bottom:1px solid #ffffff12;
+padding:18px 0
+}
+.navbar-brand{
+font-size:27px;
+font-weight:900;
+letter-spacing:2px;
+color:white!important
+}
+.navbar-brand span{color:var(--purple)}
+.nav-link{
+color:#c6c6d6!important;
+margin:0 10px;
+font-size:13px;
+transition:.3s
+}
+.nav-link:hover{color:var(--cyan)!important}
+.nav-btn,.primary-btn{
+display:inline-block;
+background:linear-gradient(100deg,#8657ff,#00c9ed);
+color:white;
+padding:12px 22px;
+border-radius:7px;
+text-decoration:none;
+font-size:13px;
+font-weight:700;
+border:0
+}
+.hero{
+min-height:100vh;
+position:relative;
+display:flex;
+align-items:center;
+overflow:hidden;
+background:radial-gradient(ellipse at 75% 40%,#40227b55,transparent 45%),#080914;
+padding:150px 0 90px
+}
+#particles{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+pointer-events:none
+}
+.hero-content{position:relative;z-index:2}
+.hero-badge{
+display:inline-block;
+border:1px solid #8657ff66;
+background:#8657ff13;
+color:#bba5ff;
+padding:10px 16px;
+border-radius:30px;
+font-size:10px;
+letter-spacing:2px;
+margin-bottom:30px
+}
+.live-dot{
+display:inline-block;
+width:7px;height:7px;
+background:#00e5ff;
+border-radius:50%;
+margin-right:8px;
+box-shadow:0 0 12px #00e5ff
+}
+.hero h1{
+font-size:clamp(48px,8vw,100px);
+font-weight:900;
+line-height:1.05;
+letter-spacing:-5px
+}
+.hero h1 span{
+background:linear-gradient(90deg,#a98aff,#00e5ff);
+-webkit-background-clip:text;
+color:transparent
+}
+.hero-content>p{
+color:var(--muted);
+max-width:550px;
+line-height:1.9;
+margin:25px 0 32px;
+font-size:15px
+}
+.secondary-btn{
+display:inline-block;
+color:white;
+border:1px solid #ffffff40;
+padding:12px 22px;
+border-radius:7px;
+text-decoration:none;
+margin-left:10px;
+font-size:13px
+}
+.hero-stats{
+display:flex;
+gap:65px;
+margin-top:75px;
+flex-wrap:wrap
+}
+.hero-stats h3{
+font-size:27px;
+font-weight:800
+}
+.hero-stats p{
+color:#85869c;
+font-size:11px;
+margin-top:5px
+}
+.orb{
+position:absolute;
+border-radius:50%;
+filter:blur(90px);
+pointer-events:none
+}
+.orb-one{
+width:250px;height:250px;
+background:#7545ff44;
+right:10%;top:25%
+}
+.orb-two{
+width:200px;height:200px;
+background:#00d9ff20;
+right:25%;bottom:5%
+}
+.section-padding{padding:110px 0}
+.section-heading{text-align:center;margin-bottom:55px}
+.section-heading>span{
+color:var(--cyan);
+font-size:11px;
+letter-spacing:3px;
+font-weight:700
+}
+.section-heading h2{
+font-size:clamp(30px,5vw,48px);
+font-weight:800;
+margin:18px 0
+}
+.section-heading h2 span{color:#9772ff}
+.section-heading p{color:var(--muted);font-size:14px}
+.feature-card{
+height:100%;
+padding:32px;
+background:linear-gradient(145deg,#17182c,#10111f);
+border:1px solid #ffffff13;
+border-radius:15px;
+transition:.4s
+}
+.feature-card:hover{
+transform:translateY(-9px);
+border-color:#8657ff;
+box-shadow:0 15px 40px #8657ff19
+}
+.feature-icon{
+width:55px;height:55px;
+display:grid;
+place-items:center;
+font-size:25px;
+border-radius:12px;
+background:#8657ff20;
+margin-bottom:25px
+}
+.feature-card h4{font-size:18px;font-weight:700}
+.feature-card p{
+color:var(--muted);
+font-size:13px;
+line-height:1.8;
+margin-top:14px
+}
+.about-section{
+background:#0c0d1b;
+padding:100px 0
+}
+.about-box{
+border:1px solid #ffffff16;
+background:linear-gradient(145deg,#18152e,#10111f);
+border-radius:20px;
+padding:50px;
+height:100%
+}
+.about-box h2{
+font-size:clamp(30px,5vw,45px);
+font-weight:800
+}
+.about-box p{
+color:var(--muted);
+line-height:2;
+font-size:14px;
+margin:25px 0
+}
+.dashboard{
+padding:100px 0
+}
+.dashboard-panel{
+background:#101121;
+border:1px solid #ffffff19;
+padding:30px;
+border-radius:18px
+}
+.dashboard-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+margin-bottom:30px
+}
+.dashboard-top h3{font-weight:800}
+.stat-card{
+padding:23px;
+border-radius:12px;
+background:#1a1b30;
+border:1px solid #ffffff0c
+}
+.stat-card p{color:#999bb2;font-size:12px}
+.stat-card h3{font-size:27px;font-weight:800;margin-top:10px}
+.activity{
+padding:16px 0;
+border-bottom:1px solid #ffffff12;
+display:flex;
+justify-content:space-between;
+gap:15px;
+font-size:13px
+}
+.activity span{color:#a5a6bd}
+.clock{
+color:var(--cyan);
+font-size:13px;
+font-weight:700
+}
+.contact-section{
+background:#0c0d1b;
+padding:100px 0
+}
+.contact-box{
+max-width:700px;
+margin:auto;
+background:#15162a;
+border:1px solid #ffffff16;
+padding:40px;
+border-radius:18px
+}
+.form-control{
+background:#0b0c19;
+border:1px solid #ffffff20;
+padding:14px;
+color:white;
+margin-bottom:18px
+}
+.form-control:focus{
+background:#0b0c19;
+color:white;
+border-color:var(--purple);
+box-shadow:0 0 10px #8657ff30
+}
+.form-control::placeholder{color:#77798e}
+footer{
+padding:35px 0;
+border-top:1px solid #ffffff15;
+text-align:center;
+color:#85869c;
+font-size:12px
+}
+footer strong{color:#a58aff}
+@media(max-width:768px){
+.hero h1{letter-spacing:-2px}
+.hero-stats{gap:30px}
+.secondary-btn{margin:12px 0 0}
+.about-box{padding:30px}
+.contact-box{padding:25px}
+.section-padding{padding:75px 0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+<a class="navbar-brand" href="#home">NEX<span>ORA.</span></a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#dashboard">Dashboard</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+<li class="nav-item ms-lg-3"><a class="nav-btn" href="#dashboard">Explore ↗</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<canvas id="particles"></canvas>
+<div class="container hero-content">
+
+<div class="hero-badge">
+<span class="live-dot"></span>
+THE FUTURE STARTS HERE
+</div>
+
+<h1>THINK BEYOND<br><span>THE LIMITS.</span></h1>
+
+<p>
+Welcome to NEXORA — a next-generation digital platform
+designed to transform your ideas, organize your projects
+and explore a smarter digital universe.
+</p>
+
+<a href="#features" class="primary-btn">Explore Platform ↗</a>
+<a href="#about" class="secondary-btn">Discover More</a>
+
+<div class="hero-stats">
+<div><h3>10K+</h3><p>Digital Users</p></div>
+<div><h3>99.9%</h3><p>Platform Uptime</p></div>
+<div><h3>24/7</h3><p>Smart Access</p></div>
+</div>
+
+</div>
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+</section>
+
+<!-- FEATURES -->
+<section class="section-padding" id="features">
+<div class="container">
+
+<div class="section-heading">
+<span>OUR TECHNOLOGY</span>
+<h2>Powerful Features.<br><span>Infinite Possibilities.</span></h2>
+<p>Discover the tools that make your digital experience better.</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-6 col-lg-4">
+<div class="feature-card">
+<div class="feature-icon">🤖</div>
+<h4>AI Assistant</h4>
+<p>Explore an intelligent assistant interface designed to help users organize ideas and get information.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4">
+<div class="feature-card">
+<div class="feature-icon">📊</div>
+<h4>Smart Analytics</h4>
+<p>Understand your activity through interactive statistics and data visualization.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4">
+<div class="feature-card">
+<div class="feature-icon">🚀</div>
+<h4>Project Studio</h4>
+<p>Organize your creative ideas and manage your digital projects in one place.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4">
+<div class="feature-card">
+<div class="feature-icon">🔐</div>
+<h4>Secure Workspace</h4>
+<p>A clean workspace concept with dedicated areas for your digital activities.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4">
+<div class="feature-card">
+<div class="feature-icon">🌐</div>
+<h4>Digital Universe</h4>
+<p>Experience a modern interface inspired by the next generation of technology.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4">
+<div class="feature-card">
+<div class="feature-icon">⚡</div>
+<h4>Fast Experience</h4>
+<p>Responsive layouts and smooth interactions for different screen sizes.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+<div class="container">
+<div class="row align-items-center g-4">
+
+<div class="col-lg-6">
+<div class="about-box">
+<span style="color:#00e5ff;letter-spacing:3px;font-size:11px">ABOUT NEXORA</span>
+<h2 class="mt-3">We Build The<br><span style="color:#9772ff">Digital Future.</span></h2>
+<p>
+NEXORA is a futuristic digital platform concept
+focused on creativity, productivity and technology.
+Our mission is to bring digital tools together
+in a modern and intuitive experience.
+</p>
+<a href="#contact" class="primary-btn">Connect With Us ↗</a>
+</div>
+</div>
+
+<div class="col-lg-6">
+<div class="about-box text-center">
+<div style="font-size:100px">🌌</div>
+<h3 class="mt-3 fw-bold">Beyond Technology</h3>
+<p>Imagine. Create. Innovate. Repeat.</p>
+<div class="clock" id="clock">Loading time...</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="dashboard" id="dashboard">
+<div class="container">
+
+<div class="section-heading">
+<span>YOUR WORKSPACE</span>
+<h2>Smart <span>Dashboard.</span></h2>
+<p>A preview of your digital workspace.</p>
+</div>
+
+<div class="dashboard-panel">
+
+<div class="dashboard-top">
+<div>
+<h3>Welcome to NEXORA 👋</h3>
+<p style="color:#999bb2;font-size:13px">Your digital overview</p>
+</div>
+<div class="clock" id="dashboardClock"></div>
+</div>
+
+<div class="row g-3">
+
+<div class="col-md-4">
+<div class="stat-card">
+<p>Total Projects</p>
+<h3 id="projects">12</h3>
+<span style="color:#00e5ff;font-size:11px">Workspace overview</span>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="stat-card">
+<p>Completed Tasks</p>
+<h3 id="tasks">48</h3>
+<span style="color:#a58aff;font-size:11px">Activity overview</span>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="stat-card">
+<p>Productivity</p>
+<h3>87%</h3>
+<span style="color:#00e5ff;font-size:11px">Demo statistic</span>
+</div>
+</div>
+
+</div>
+
+<h5 class="mt-5 mb-3">Recent Activities</h5>
+
+<div class="activity">
+<strong>Project Workspace</strong>
+<span>Recently updated</span>
+</div>
+<div class="activity">
+<strong>Analytics Overview</strong>
+<span>Dashboard preview</span>
+</div>
+<div class="activity">
+<strong>Digital Studio</strong>
+<span>Ready to explore</span>
+</div>
+
+<button class="primary-btn mt-4" onclick="addProject()">+ Create Project</button>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+<div class="container">
+
+<div class="section-heading">
+<span>GET IN TOUCH</span>
+<h2>Let's Build <span>Something.</span></h2>
+<p>Have an idea? Send us a message.</p>
+</div>
+
+<div class="contact-box">
+
+<form id="contactForm">
+<input type="text" class="form-control" placeholder="Your Name" required>
+<input type="email" class="form-control" placeholder="Your Email" required>
+<input type="text" class="form-control" placeholder="Subject" required>
+<textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+<button type="submit" class="primary-btn w-100">Send Message ↗</button>
+</form>
+
+<p id="message" class="text-center mt-3" style="color:#00e5ff"></p>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<h4 class="fw-bold text-white">NEX<span style="color:#9772ff">ORA.</span></h4>
+<p class="mt-3">The Future of Digital Intelligence.</p>
+<p>© 2026 NEXORA. All Rights Reserved.</p>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// DIGITAL CLOCK
+function updateClock(){
+const now = new Date();
+const time = now.toLocaleTimeString();
+const date = now.toDateString();
+
+document.getElementById("clock").innerText = date+" | "+time;
+document.getElementById("dashboardClock").innerText = time;
+}
+setInterval(updateClock,1000);
+updateClock();
+
+// PROJECT COUNTER
+let projectCount = 12;
+
+function addProject(){
+projectCount++;
+document.getElementById("projects").innerText=projectCount;
+alert("New demo project created!");
+}
+
+// CONTACT FORM DEMO
+document.getElementById("contactForm").addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("message").innerText="Thank you! Demo form submitted successfully.";
+this.reset();
+});
+
+// PARTICLE ANIMATION
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+
+let particles=[];
+
+function resizeCanvas(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize",resizeCanvas);
+
+for(let i=0;i<75;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:Math.random()*2+0.5,
+speed:Math.random()*0.5+0.2
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(p=>{
+p.y-=p.speed;
+if(p.y<0)p.y=canvas.height;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+ctx.fillStyle="#9875ff";
+ctx.shadowBlur=10;
+ctx.shadowColor="#8657ff";
+ctx.fill();
+ctx.shadowBlur=0;
+});
+
+requestAnimationFrame(animate);
+}
+animate();
+
+// NAVBAR AUTO CLOSE
+document.querySelectorAll(".navbar-nav .nav-link").forEach(link=>{
+link.addEventListener("click",()=>{
+const menu=document.getElementById("nav");
+if(menu.classList.contains("show")){
+bootstrap.Collapse.getOrCreateInstance(menu).hide();
+}
+});
+});
+</script>
+
+</body>
+</html>
